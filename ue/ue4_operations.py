@@ -2,6 +2,7 @@ import bpy
 from .. import shared_functions
 from .. import lists
 from . import functions
+from .action_export import CDUE4_OT_export_current_action
 from ..tools import bones_mapping_panel
 from ..tools import bone_rotation_panel
 from ..tools import other_tools_panel
@@ -40,6 +41,8 @@ class VIEW3D_PT_main_panel(bpy.types.Panel):
                          parent=col)
         col.operator('cd_ue4_functions.pose_model', text='Pose Model', icon="POSE_HLT")
         main_col.separator()
+
+        main_col.operator("cd_ue4_functions.export_current_action", icon='EXPORT')
 
 class execute_functions(bpy.types.Operator):
     bl_label = "Execute Functions"
@@ -233,6 +236,7 @@ class pose_model(bpy.types.Operator):
 classList = {
     execute_functions,
     pose_model,
+    CDUE4_OT_export_current_action,
     VIEW3D_PT_main_panel,
 }
 
